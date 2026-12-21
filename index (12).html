@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$R CLIENT — Mod na visuale</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #040406; --accent: #ffffff; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: #e4e4e7; font-family: Inter, system-ui, sans-serif; min-height: 100vh; }
+    .stars { position: fixed; inset: 0; background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%); z-index: -1; overflow: hidden; }
+    .star { position: absolute; background: white; border-radius: 50%; animation: twinkle 3s infinite; }
+    @keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .logo { font-family: Orbitron, sans-serif; font-weight: 900; font-size: 1.4rem; letter-spacing: 0.1em; }
+    .hero { text-align: center; padding: 6rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: Orbitron, sans-serif; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.05; margin: 1rem 0; }
+    .metal { background: linear-gradient(180deg, #fff 0%, #a1a1aa 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.lead { color: #a1a1aa; font-size: 1.1rem; max-width: 640px; margin: 1.5rem auto; line-height: 1.6; }
+    .btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: #000; font-weight: 700; padding: 1rem 2rem; border-radius: 999px; text-decoration: none; font-size: 1.05rem; transition: transform 0.15s; }
+    .btn:hover { transform: scale(1.04); }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; max-width: 1100px; margin: 4rem auto; padding: 0 1.5rem; }
+    .card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 1.2rem; padding: 1.5rem; }
+    .card h3 { font-family: Orbitron, sans-serif; margin-bottom: 0.5rem; }
+    footer { text-align: center; padding: 3rem 1rem; color: #71717a; font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 4rem; }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <header>
+    <div class="logo">$R CLIENT</div>
+    <a href="#download" class="btn" style="padding: 0.6rem 1.2rem; font-size: 0.9rem;">Pobierz</a>
+  </header>
+
+  <section class="hero" id="download">
+    <div style="display:inline-flex;align-items:center;gap:0.5rem;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.04);padding:0.4rem 1rem;border-radius:999px;font-size:0.75rem;letter-spacing:0.15em;font-weight:700;">
+      MOD NA VISUALE • JEDEN PLIK
+    </div>
+    <h1><span class="metal">$R CLIENT</span><br>Wrzucasz do folderu mods,<br>odpalasz launcher i grasz.</h1>
+    <p class="lead">Jeden plik <strong style="color:#fff;font-family:JetBrains Mono,monospace;">$Rclient.jar</strong>. Neon bloom, motion blur, presety shaderów i płynniejszy obraz. Zero instalacji — po prostu wrzucasz do <code style="color:#fff;">mods</code> i grasz.</p>
+    <a href="/$Rclient.jar" class="btn" download>POBIERZ $Rclient.jar</a>
+    <p style="margin-top:0.8rem;font-size:0.8rem;color:#71717a;">Rozmiar: ~100 MB • Czysty mod visualny</p>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>Neon Bloom & HDR</h3>
+      <p>Kinowa poświata wokół mieczy, pancerzy i jasnych elementów.</p>
+    </div>
+    <div class="card">
+      <h3>Motion Blur</h3>
+      <p>Płynne rozmycie przy szybkich ruchach kamery.</p>
+    </div>
+    <div class="card">
+      <h3>Wysoka wydajność</h3>
+      <p>Lżejsze renderowanie i płynniejsza gra.</p>
+    </div>
+    <div class="card">
+      <h3>Presety Visuali</h3>
+      <p>Gotowe schematy kolorów do zmiany w locie.</p>
+    </div>
+  </section>
+
+  <footer>
+    $R CLIENT is not affiliated with Mojang Studios or Microsoft.<br>
+    © 2026
+  </footer>
+
+  <script>
+    const stars = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.width = s.style.height = Math.random() * 2 + 1 + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = Math.random() * 3 + 's';
+      stars.appendChild(s);
+    }
+  </script>
+</body>
+</html>
